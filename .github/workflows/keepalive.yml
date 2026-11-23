@@ -27,7 +27,7 @@ jobs:
       - name: /health ping
         run: |
           kod=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 \
-            https://klup-envanter-api.onrender.com/health)
+            https://klup-envanter-api.onrender.com/health || true)
           echo "health yanıt kodu: $kod"
           # 200: sıcak. 502/503/504: konteyner uyanıyor — bir kez daha bekle,
           # uyanırsa tamam (sonraki cron yine deneyecek, endişe yok).
@@ -37,7 +37,7 @@ jobs:
             echo "Backend $kod döndü (uyanıyor olabilir); 60 sn sonra tekrar deneniyor…"
             sleep 60
             kod2=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 \
-              https://klup-envanter-api.onrender.com/health)
+              https://klup-envanter-api.onrender.com/health || true)
             echo "2. deneme yanıt kodu: $kod2"
             [ "$kod2" = "200" ] || echo "::warning::Backend iki denemede de 200 dönmedi ($kod2)"
           fi
